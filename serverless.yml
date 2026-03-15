@@ -1,0 +1,36 @@
+service: ledger-backend
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+  environment:
+    MONGODB_URI: ${env:MONGODB_URI}
+    JWT_SECRET: ${env:JWT_SECRET}
+    JWT_EXPIRES_IN: ${env:JWT_EXPIRES_IN}
+    GOOGLE_CLIENT_ID: ${env:GOOGLE_CLIENT_ID}
+
+functions:
+  app:
+    handler: dist/handler.handler
+    events:
+      - httpApi:
+          path: /api/{proxy+}
+          method: ANY
+      - httpApi:
+          path: /api
+          method: ANY
+
+plugins:
+  - serverless-offline
+
+package:
+  patterns:
+    - '!src/**'
+    - '!node_modules/.cache/**'
+    - '!docker-compose.yml'
+    - '!Dockerfile'
+    - '!.env'
+    - '!.env.example'
+    - 'dist/**'
