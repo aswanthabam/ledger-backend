@@ -1,9 +1,14 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
+export interface IUserPreferences {
+    currency: string;
+}
+
 export interface IUser extends Document {
     email: string;
     authProvider: 'google';
     providerId: string;
+    preferences: IUserPreferences;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -13,6 +18,15 @@ const userSchema = new Schema<IUser>(
         email: { type: String, required: true, unique: true, lowercase: true, trim: true },
         authProvider: { type: String, enum: ['google'], required: true },
         providerId: { type: String, required: true, index: true },
+        preferences: {
+            currency: {
+                type: String,
+                default: 'INR',
+                uppercase: true,
+                trim: true,
+                match: [/^[A-Z]{3}$/, 'Currency must be a valid 3-letter ISO code'],
+            },
+        },
     },
     { timestamps: true }
 );
