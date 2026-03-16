@@ -28,6 +28,9 @@ Responses use `Content-Type: application/json`.
   - [GET /api/sync/check](#get-apisynccheck)
   - [POST /api/sync/pull](#post-apisyncpull)
   - [POST /api/sync/push](#post-apisyncpush)
+- [User Settings](#user-settings)
+  - [GET /api/users/me](#get-apiusersme)
+  - [PATCH /api/users/me/preferences](#patch-apiusersmepreferences)
 - [Health](#health)
 
 ---
@@ -513,6 +516,107 @@ Bulk-upserts records the client created or modified while offline. The server se
 
 ```json
 { "status": "success", "newSyncTimestamp": 1710513600 }
+```
+
+---
+
+## User Settings
+
+All user settings endpoints are scoped to the authenticated user via the JWT.
+
+---
+
+### GET /api/users/me
+
+Returns the authenticated user's profile and preferences.
+
+**Auth required:** Yes
+
+#### Request Body
+
+None.
+
+#### Response `200 OK`
+
+| Field | Type | Description |
+|---|---|---|
+| `status` | `"success"` | |
+| `data._id` | `string` | MongoDB ObjectId of the user |
+| `data.email` | `string` | User's email |
+| `data.preferences.currency` | `string` | 3-letter ISO currency code (default: `"INR"`) |
+| `data.createdAt` | `string` | ISO 8601 datetime |
+| `data.updatedAt` | `string` | ISO 8601 datetime |
+
+```json
+{
+  "status": "success",
+  "data": {
+    "_id": "6673f1a2b4c3d5e6f7a8b9bf",
+    "email": "user@example.com",
+    "preferences": {
+      "currency": "INR"
+    },
+    "createdAt": "2026-03-15T07:30:00.000Z",
+    "updatedAt": "2026-03-15T07:30:00.000Z"
+  }
+}
+```
+
+---
+
+### PATCH /api/users/me/preferences
+
+Updates the authenticated user's preferences.
+
+**Auth required:** Yes
+
+#### Request Body
+
+| Field | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `preferences.currency` | `string` | ✅ | Exactly 3 uppercase letters (`/^[A-Z]{3}$/`) | ISO 4217 currency code |
+
+```json
+{
+  "preferences": {
+    "currency": "USD"
+  }
+}
+```
+
+#### Response `200 OK`
+
+| Field | Type | Description |
+|---|---|---|
+| `status` | `"success"` | |
+| `data._id` | `string` | MongoDB ObjectId of the user |
+| `data.email` | `string` | User's email |
+| `data.preferences.currency` | `string` | Updated currency code |
+| `data.updatedAt` | `string` | ISO 8601 datetime |
+
+```json
+{
+  "status": "success",
+  "data": {
+    "_id": "6673f1a2b4c3d5e6f7a8b9bf",
+    "email": "user@example.com",
+    "preferences": {
+      "currency": "USD"
+    },
+    "updatedAt": "2026-03-16T10:00:00.000Z"
+  }
+}
+```
+
+#### Error `400 Bad Request`
+
+Returned when the currency code fails validation.
+
+```json
+{
+  "status": "error",
+  "message": "Validation failed: preferences.currency: Currency must be a valid 3-letter uppercase ISO code"
+}
 ```
 
 ---
