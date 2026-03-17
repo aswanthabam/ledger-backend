@@ -93,6 +93,8 @@ Verifies a Google ID token, upserts the user, creates a new device session, and 
 | `sessionId` | `string` | MongoDB ObjectId of the created session |
 | `user._id` | `string` | MongoDB ObjectId of the user |
 | `user.email` | `string` | Verified email from Google |
+| `user.name` | `string` | Full name from Google profile |
+| `user.profilePicture` | `string?` | Profile picture URL from Google |
 
 ```json
 {
@@ -101,7 +103,9 @@ Verifies a Google ID token, upserts the user, creates a new device session, and 
   "sessionId": "6673f1a2b4c3d5e6f7a8b9c0",
   "user": {
     "_id": "6673f1a2b4c3d5e6f7a8b9bf",
-    "email": "user@example.com"
+    "email": "user@example.com",
+    "name": "John Doe",
+    "profilePicture": "https://lh3.googleusercontent.com/a/..."
   }
 }
 ```
@@ -543,6 +547,8 @@ None.
 | `status` | `"success"` | |
 | `data._id` | `string` | MongoDB ObjectId of the user |
 | `data.email` | `string` | User's email |
+| `data.name` | `string` | Full name from Google profile |
+| `data.profilePicture` | `string?` | Profile picture URL from Google |
 | `data.preferences.currency` | `string` | 3-letter ISO currency code (default: `"INR"`) |
 | `data.createdAt` | `string` | ISO 8601 datetime |
 | `data.updatedAt` | `string` | ISO 8601 datetime |
@@ -553,6 +559,8 @@ None.
   "data": {
     "_id": "6673f1a2b4c3d5e6f7a8b9bf",
     "email": "user@example.com",
+    "name": "John Doe",
+    "profilePicture": "https://lh3.googleusercontent.com/a/...",
     "preferences": {
       "currency": "INR"
     },

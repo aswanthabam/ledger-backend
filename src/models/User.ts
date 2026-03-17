@@ -6,6 +6,8 @@ export interface IUserPreferences {
 
 export interface IUser extends Document {
     email: string;
+    name: string;
+    profilePicture?: string;
     authProvider: 'google';
     providerId: string;
     preferences: IUserPreferences;
@@ -16,6 +18,8 @@ export interface IUser extends Document {
 const userSchema = new Schema<IUser>(
     {
         email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+        name: { type: String, required: true, trim: true },
+        profilePicture: { type: String, default: undefined },
         authProvider: { type: String, enum: ['google'], required: true },
         providerId: { type: String, required: true, index: true },
         preferences: {

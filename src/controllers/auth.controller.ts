@@ -21,13 +21,19 @@ export const verifyAuth = asyncHandler(async (req: Request, res: Response) => {
         throw new AppError('Invalid Google token payload', 401);
     }
 
-    const { email, sub: providerId } = payload;
+    const { email, sub: providerId, name, picture } = payload;
 
     // Upsert user
     const user = await User.findOneAndUpdate(
         { providerId },
         {
-            $set: { email: email.toLowerCase(), authProvider: 'google', providerId },
+            $set: {
+                email: email.toLowerCase(),
+                name: name ?? email.split('@')[0],
+                profilePicture: picture,
+                authProvider: 'google',
+                providerId,
+            },
             $setOnInsert: { createdAt: new Date() },
         },
         { upsert: true, new: true, runValidators: true }
@@ -55,7 +61,12 @@ export const verifyAuth = asyncHandler(async (req: Request, res: Response) => {
     res.status(200).json({
         status: 'success',
         token,
-        user: { _id: user._id, email: user.email },
+        user: {
+            _id: user._id,
+            email: user.email,
+            name: user.name,
+            profilePicture: user.profilePicture,
+        },
         sessionId: session._id,
     });
 });

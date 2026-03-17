@@ -13,6 +13,8 @@ export const getProfile = asyncHandler(async (req: Request, res: Response) => {
         data: {
             _id: user._id,
             email: user.email,
+            name: user.name,
+            profilePicture: user.profilePicture,
             preferences: user.preferences,
             createdAt: user.createdAt,
             updatedAt: user.updatedAt,
@@ -38,6 +40,8 @@ export const updatePreferences = asyncHandler(async (req: Request, res: Response
         data: {
             _id: user._id,
             email: user.email,
+            name: user.name,
+            profilePicture: user.profilePicture,
             preferences: user.preferences,
             updatedAt: user.updatedAt,
         },
