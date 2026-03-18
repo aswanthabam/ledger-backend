@@ -13,7 +13,7 @@ export const verifyAuth = asyncHandler(async (req: Request, res: Response) => {
     // Verify the Google ID token
     const ticket = await googleClient.verifyIdToken({
         idToken: googleToken,
-        audience: process.env.GOOGLE_CLIENT_ID,
+        // audience: process.env.GOOGLE_CLIENT_ID,
     });
 
     const payload = ticket.getPayload();

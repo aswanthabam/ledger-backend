@@ -6,12 +6,14 @@ import categoryRoutes from './routes/categories';
 import transactionRoutes from './routes/transactions';
 import syncRoutes from './routes/sync';
 import userRoutes from './routes/user';
+import cors from 'cors';
 import { AppError } from './utils/errors';
 
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cors());
 
 // Connect DB before handling any request (cached on warm invocations)
 app.use((_req: Request, _res: Response, next: NextFunction) => {
