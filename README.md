@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪙 Ledger Backend
+# 🪙 Ledger Backend 
 
 **Minimal, offline-first expense tracker API**
 
